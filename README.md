@@ -2,7 +2,7 @@
 
 A Thunderbird add-on (128 ESR and later) that adds a **Filters** button to the
 Mail toolbar. Clicking it lists the enabled message filters of the current
-account. Pick one to run it on the open folder, or pick **All filters**. These
+account that have *Manually run* ticked. Pick one to run it on the open folder, or pick **All filters**. These
 are Thunderbird's own filters (*Tools → Message Filters*); the add-on only
 runs them.
 
@@ -19,7 +19,7 @@ ships a small [Experiment API](https://webextension-api.thunderbird.net/en/lates
 (`src/experiments/filters/`). This is why Thunderbird warns that the add-on has
 full access when you install it. Running filters works like *Run Now* in
 Thunderbird's filter dialog: the chosen filters go into a temporary list,
-which is applied to the folder. Disabled filters are not shown.
+which is applied to the folder. Only enabled filters with *Manually run* ticked are shown.
 
 ## Development
 

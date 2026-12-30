@@ -6,7 +6,7 @@
   "runOn": { "message": "Auf „$1“ anwenden:" },
   "allFilters": { "message": "Alle Filter" },
   "noFolder": { "message": "Bitte zuerst einen Mail-Ordner öffnen." },
-  "noFilters": { "message": "Dieses Konto hat keine aktiven Filter." },
+  "noFilters": { "message": "Dieses Konto hat keine aktiven Filter mit „Manuell ausführen“." },
   "filtersChanged": { "message": "Die Filter wurden geändert. Bitte dieses Menü erneut öffnen." },
   "error": { "message": "Fehler: $1" }
 }

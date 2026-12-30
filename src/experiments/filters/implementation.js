@@ -13,6 +13,11 @@ function lookup(folderId) {
   return { folder, filterList: folder.server.getFilterList(null) };
 }
 
+// Offered filters: enabled, with "Manually run" ticked in the filter editor.
+function isManual(filter) {
+  return filter.enabled && (filter.filterType & Ci.nsMsgFilterType.Manual) !== 0;
+}
+
 this.filters = class extends ExtensionCommon.ExtensionAPI {
   getAPI(context) {
     return {
@@ -22,7 +27,7 @@ this.filters = class extends ExtensionCommon.ExtensionAPI {
           const result = [];
           for (let index = 0; index < filterList.filterCount; index++) {
             const filter = filterList.getFilterAt(index);
-            if (filter.enabled) {
+            if (isManual(filter)) {
               result.push({ index, name: filter.filterName });
             }
           }
@@ -32,9 +37,9 @@ this.filters = class extends ExtensionCommon.ExtensionAPI {
         async run(folderId, filterIndices) {
           const { folder, filterList } = lookup(folderId);
           // Indices come from an earlier list(). If the filters were edited
-          // since, refuse rather than run the wrong (or a disabled) filter.
+          // since, refuse rather than run the wrong or a non-manual filter.
           const filters = filterIndices.map(i => (i < filterList.filterCount ? filterList.getFilterAt(i) : null));
-          if (new Set(filterIndices).size !== filterIndices.length || filters.some(f => !f?.enabled)) {
+          if (new Set(filterIndices).size !== filterIndices.length || filters.some(f => !f || !isManual(f))) {
             throw new ExtensionUtils.ExtensionError(context.extension.localizeMessage("filtersChanged"));
           }
           // applyFiltersToFolders runs every filter in the list it gets, even

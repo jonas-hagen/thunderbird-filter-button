@@ -7,7 +7,7 @@
         "name": "list",
         "type": "function",
         "async": true,
-        "description": "Enabled filters of the account that owns the folder, in their configured order.",
+        "description": "Enabled, manually-run filters of the account that owns the folder, in their configured order.",
         "parameters": [
           { "name": "folderId", "type": "string", "description": "A MailFolder id." }
         ]
