@@ -8,8 +8,9 @@ runs them.
 
 Install the `.xpi` from the
 [latest release](https://github.com/jonas-hagen/thunderbird-filter-button/releases/latest):
-☰ → *Add-ons and Themes* → ⚙ → *Install Add-on From File…*. Then right-click
-the toolbar → *Customize…* and drag **Filters** into the Mail toolbar.
+☰ → *Add-ons and Themes* → ⚙ → *Install Add-on From File…*. The **Filters**
+button is added to the Mail toolbar automatically; to move or remove it,
+right-click the toolbar → *Customize…*.
 
 ### How it works
 
