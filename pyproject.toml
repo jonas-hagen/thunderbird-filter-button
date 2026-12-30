@@ -1,0 +1,15 @@
+# Dev tooling only (not a Python package).
+# The add-on version lives in src/manifest.json; the version below is unused.
+[project]
+name = "thunderbird-filter-button-tools"
+version = "0"
+requires-python = ">=3.10"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

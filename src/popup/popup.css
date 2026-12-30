@@ -1,0 +1,17 @@
+:root {
+  color-scheme: light dark;
+  font: menu;
+}
+body {
+  margin: 0;
+  padding: 8px 12px;
+  min-width: 260px;
+}
+h1 {
+  font-size: 1.1em;
+  margin: 0 0 4px;
+}
+.muted {
+  opacity: 0.7;
+  margin: 0;
+}
