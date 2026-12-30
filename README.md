@@ -1,8 +1,24 @@
 # thunderbird-filter-button
 
-A Thunderbird add-on (128 ESR+) that adds a **Run filters** button to the Mail
-toolbar. The button opens a popup that lists the message filters of the current
-account and runs them on the folder that is open.
+A Thunderbird add-on (128 ESR and later) that adds a **Filters** button to the
+Mail toolbar. Clicking it lists the enabled message filters of the current
+account. Pick one to run it on the open folder, or pick **All filters**. These
+are Thunderbird's own filters (*Tools → Message Filters*); the add-on only
+runs them.
+
+Install the `.xpi` from the
+[latest release](https://github.com/jonas-hagen/thunderbird-filter-button/releases/latest):
+*Tools → Add-ons and Themes → ⚙ → Install Add-on From File…*. Then right-click
+the toolbar → *Customize…* and drag **Filters** into the Mail toolbar.
+
+### How it works
+
+Thunderbird's WebExtension API has no access to message filters, so the add-on
+ships a small [Experiment API](https://webextension-api.thunderbird.net/en/latest/guides/experiments.html)
+(`src/experiments/filters/`). This is why Thunderbird warns that the add-on has
+full access when you install it. Running filters works like *Run Now* in
+Thunderbird's filter dialog: the chosen filters go into a temporary list,
+which is applied to the folder. Disabled filters are not shown.
 
 ## Development
 
@@ -19,11 +35,17 @@ uv run scripts/build.py   # build dist/thunderbird-filter-button-<version>.xpi
 * **Temporary (to try changes):** *Tools → Developer Tools → Debug Add-ons →
   Load Temporary Add-on…* and pick `src/manifest.json`. Press *Reload* after
   you change the code.
-* **Install the built XPI:** *Tools → Add-ons and Themes → ⚙ → Install Add-on
-  From File…* and pick the file in `dist/`.
+* **Built XPI:** install `dist/*.xpi` as described above.
 
-To place the button: right-click the toolbar → *Customize…* → drag
-**Filters** into the Mail toolbar.
+Code layout:
+
+```
+src/manifest.json                   add-on manifest (single source of the version)
+src/popup/                          the popup shown by the toolbar button
+src/experiments/filters/            privileged API: filters.list(), filters.run()
+src/_locales/                       en, de strings
+scripts/build.py, scripts/release.py
+```
 
 ## Releasing
 

@@ -1,0 +1,11 @@
+{
+  "extensionName": { "message": "Filter-Knopf" },
+  "extensionDescription": { "message": "Symbolleisten-Knopf, der Nachrichtenfilter auf den aktuellen Ordner anwendet." },
+  "actionTitle": { "message": "Filter ausführen" },
+  "actionLabel": { "message": "Filter" },
+  "runOn": { "message": "Auf „$1“ anwenden:" },
+  "allFilters": { "message": "Alle Filter" },
+  "noFolder": { "message": "Bitte zuerst einen Mail-Ordner öffnen." },
+  "noFilters": { "message": "Dieses Konto hat keine aktiven Filter." },
+  "error": { "message": "Fehler: $1" }
+}

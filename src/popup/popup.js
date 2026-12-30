@@ -1,16 +1,16 @@
 "use strict";
 
+const t = (name, ...args) => messenger.i18n.getMessage(name, args);
 const statusEl = document.getElementById("status");
 const listEl = document.getElementById("filters");
 
 function showError(e) {
   console.error(e);
-  statusEl.textContent = `Error: ${e.message}`;
+  statusEl.textContent = t("error", e.message);
 }
 
-function addButton(label, onClick, className = "") {
+function addButton(label, onClick) {
   const li = document.createElement("li");
-  li.className = className;
   const button = document.createElement("button");
   button.textContent = label;
   button.addEventListener("click", onClick);
@@ -33,18 +33,18 @@ async function init() {
   const [tab] = await messenger.mailTabs.query({ active: true, currentWindow: true });
   const folder = tab?.displayedFolder;
   if (!folder) {
-    statusEl.textContent = "Open a mail folder first.";
+    statusEl.textContent = t("noFolder");
     return;
   }
 
   const filters = await messenger.filters.list(folder.id);
   if (filters.length === 0) {
-    statusEl.textContent = "This account has no enabled filters.";
+    statusEl.textContent = t("noFilters");
     return;
   }
 
-  statusEl.textContent = `Run on “${folder.name}”:`;
-  addButton("All filters", () => runFilters(folder.id, filters.map(f => f.index)), "all");
+  statusEl.textContent = t("runOn", folder.name);
+  addButton(t("allFilters"), () => runFilters(folder.id, filters.map(f => f.index)));
   for (const filter of filters) {
     addButton(filter.name, () => runFilters(folder.id, [filter.index]));
   }

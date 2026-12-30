@@ -26,3 +26,10 @@ def test_next_version():
     assert release.next_version("1.2.3", "minor") == "1.3.0"
     assert release.next_version("1.2.3", "major") == "2.0.0"
     assert release.next_version("1.2.3", "4.0.0") == "4.0.0"
+
+
+def test_locales_have_same_keys():
+    locales = build.SRC / "_locales"
+    english = set(json.loads((locales / "en" / "messages.json").read_text()))
+    for path in locales.glob("*/messages.json"):
+        assert set(json.loads(path.read_text())) == english, path

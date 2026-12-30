@@ -31,7 +31,8 @@ button:hover,
 button:focus-visible {
   background: color-mix(in srgb, currentColor 12%, transparent);
 }
-li.all {
+/* "All filters" */
+li:first-child {
   border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
   margin-bottom: 4px;
   padding-bottom: 4px;

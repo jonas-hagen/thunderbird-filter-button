@@ -1,0 +1,11 @@
+{
+  "extensionName": { "message": "Filter Button" },
+  "extensionDescription": { "message": "Toolbar button to run message filters on the current folder." },
+  "actionTitle": { "message": "Run filters" },
+  "actionLabel": { "message": "Filters" },
+  "runOn": { "message": "Run on “$1”:" },
+  "allFilters": { "message": "All filters" },
+  "noFolder": { "message": "Open a mail folder first." },
+  "noFilters": { "message": "This account has no enabled filters." },
+  "error": { "message": "Error: $1" }
+}

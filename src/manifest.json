@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Filter Button",
+  "name": "__MSG_extensionName__",
   "version": "0.1.0",
-  "description": "Toolbar button to run Thunderbird message filters on the current folder.",
+  "default_locale": "en",
+  "description": "__MSG_extensionDescription__",
   "browser_specific_settings": {
     "gecko": {
       "id": "thunderbird-filter-button@jonas-hagen.github.io",
@@ -11,8 +12,8 @@
   },
   "icons": { "64": "icons/filter.svg" },
   "action": {
-    "default_title": "Run filters",
-    "default_label": "Filters",
+    "default_title": "__MSG_actionTitle__",
+    "default_label": "__MSG_actionLabel__",
     "default_icon": "icons/filter.svg",
     "default_popup": "popup/popup.html",
     "allowed_spaces": ["mail"]
