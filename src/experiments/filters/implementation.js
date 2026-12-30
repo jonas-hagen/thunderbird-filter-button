@@ -6,6 +6,7 @@
 var { ExtensionCommon } = ChromeUtils.importESModule("resource://gre/modules/ExtensionCommon.sys.mjs");
 var { MailServices } = ChromeUtils.importESModule("resource:///modules/MailServices.sys.mjs");
 var { getFolder } = ChromeUtils.importESModule("resource:///modules/ExtensionAccounts.sys.mjs");
+var { ExtensionUtils } = ChromeUtils.importESModule("resource://gre/modules/ExtensionUtils.sys.mjs");
 
 function lookup(folderId) {
   const { folder } = getFolder(folderId);
@@ -30,14 +31,18 @@ this.filters = class extends ExtensionCommon.ExtensionAPI {
 
         async run(folderId, filterIndices) {
           const { folder, filterList } = lookup(folderId);
+          // Indices come from an earlier list(). If the filters were edited
+          // since, refuse rather than run the wrong (or a disabled) filter.
+          const filters = filterIndices.map(i => (i < filterList.filterCount ? filterList.getFilterAt(i) : null));
+          if (new Set(filterIndices).size !== filterIndices.length || filters.some(f => !f?.enabled)) {
+            throw new ExtensionUtils.ExtensionError(context.extension.localizeMessage("filtersChanged"));
+          }
           // applyFiltersToFolders runs every filter in the list it gets, even
           // disabled ones, so build a temporary list with only the chosen ones.
           const toRun = MailServices.filters.getTempFilterList(folder);
           toRun.loggingEnabled = filterList.loggingEnabled;
           toRun.logStream = filterList.logStream;
-          filterIndices.forEach((filterIndex, position) => {
-            toRun.insertFilterAt(position, filterList.getFilterAt(filterIndex));
-          });
+          filters.forEach((filter, position) => toRun.insertFilterAt(position, filter));
           const msgWindow = Services.wm.getMostRecentWindow("mail:3pane")?.msgWindow ?? null;
           MailServices.filters.applyFiltersToFolders(toRun, [folder], msgWindow);
         },

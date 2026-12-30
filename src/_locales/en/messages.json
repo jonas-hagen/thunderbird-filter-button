@@ -7,5 +7,6 @@
   "allFilters": { "message": "All filters" },
   "noFolder": { "message": "Open a mail folder first." },
   "noFilters": { "message": "This account has no enabled filters." },
+  "filtersChanged": { "message": "The filters have changed. Please reopen this menu." },
   "error": { "message": "Error: $1" }
 }

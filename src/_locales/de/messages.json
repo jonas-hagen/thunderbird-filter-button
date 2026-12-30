@@ -7,5 +7,6 @@
   "allFilters": { "message": "Alle Filter" },
   "noFolder": { "message": "Bitte zuerst einen Mail-Ordner öffnen." },
   "noFilters": { "message": "Dieses Konto hat keine aktiven Filter." },
+  "filtersChanged": { "message": "Die Filter wurden geändert. Bitte dieses Menü erneut öffnen." },
   "error": { "message": "Fehler: $1" }
 }
