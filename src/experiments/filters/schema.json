@@ -1,0 +1,32 @@
+[
+  {
+    "namespace": "filters",
+    "description": "Read and run the account's built-in message filters.",
+    "functions": [
+      {
+        "name": "list",
+        "type": "function",
+        "async": true,
+        "description": "Enabled filters of the account that owns the folder, in their configured order.",
+        "parameters": [
+          { "name": "folderId", "type": "string", "description": "A MailFolder id." }
+        ]
+      },
+      {
+        "name": "run",
+        "type": "function",
+        "async": true,
+        "description": "Start running the given filters on the folder. Returns once started, not when done.",
+        "parameters": [
+          { "name": "folderId", "type": "string", "description": "A MailFolder id." },
+          {
+            "name": "filterIndices",
+            "type": "array",
+            "items": { "type": "integer", "minimum": 0 },
+            "description": "Indices as returned by list()."
+          }
+        ]
+      }
+    ]
+  }
+]
