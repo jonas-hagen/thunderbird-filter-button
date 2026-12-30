@@ -8,7 +8,7 @@ runs them.
 
 Install the `.xpi` from the
 [latest release](https://github.com/jonas-hagen/thunderbird-filter-button/releases/latest):
-*Tools → Add-ons and Themes → ⚙ → Install Add-on From File…*. Then right-click
+☰ → *Add-ons and Themes* → ⚙ → *Install Add-on From File…*. Then right-click
 the toolbar → *Customize…* and drag **Filters** into the Mail toolbar.
 
 ### How it works
@@ -32,9 +32,9 @@ uv run scripts/build.py   # build dist/thunderbird-filter-button-<version>.xpi
 
 ### Try it in Thunderbird
 
-* **Temporary (to try changes):** *Tools → Developer Tools → Debug Add-ons →
-  Load Temporary Add-on…* and pick `src/manifest.json`. Press *Reload* after
-  you change the code.
+* **Temporary (to try changes):** ☰ → *Add-ons and Themes* → ⚙ → *Debug
+  Add-ons* → *Load Temporary Add-on…* and pick `src/manifest.json`. Press
+  *Reload* after you change the code; *Inspect* opens the add-on's console.
 * **Built XPI:** install `dist/*.xpi` as described above.
 
 Code layout:
